@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Students{% endblock %}
+{% block heading %}Students{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="{% url 'student_add' %}">+ Register Student</a>{% endblock %}
+
+{% block content %}
+<section class="card">
+  <form class="filter-bar" id="filter-form" role="search">
+    <div class="field">
+      <label for="search">Search by name or roll number</label>
+      <input type="search" id="search" placeholder="e.g. Asha or R001">
+    </div>
+    <div class="field">
+      <label for="department-filter">Department</label>
+      <select id="department-filter"><option value="">All departments</option></select>
+    </div>
+    <div class="field">
+      <label for="status-filter">Status</label>
+      <select id="status-filter">
+        <option value="">All statuses</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+        <option value="Graduated">Graduated</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Search</button>
+    <button type="button" class="btn btn-secondary" id="reset-filters">Reset</button>
+  </form>
+
+  <div id="page-status"></div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Roll no.</th><th scope="col">Name</th><th scope="col">Email</th>
+          <th scope="col">Phone</th><th scope="col">Department</th><th scope="col">Course</th>
+          <th scope="col" class="num">Percentage</th><th scope="col">Admission</th>
+          <th scope="col">Status</th><th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="student-rows"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/student-list.js' %}"></script>{% endblock %}

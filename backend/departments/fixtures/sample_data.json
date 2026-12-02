@@ -1,0 +1,297 @@
+[
+{
+  "model": "departments.department",
+  "pk": 4,
+  "fields": {
+    "department_name": "Computer Science and Engineering",
+    "department_code": "CSE",
+    "description": "Department of Computer Science and Engineering.",
+    "hod_name": "Dhruv Kumar",
+    "email": "dhruv.kumar@gmail.com",
+    "contact_number": "9811674471",
+    "established_date": "2004-01-20",
+    "is_active": true,
+    "created_at": "2026-12-02T12:48:28.985Z",
+    "updated_at": "2026-12-02T12:48:28.985Z"
+  }
+},
+{
+  "model": "departments.department",
+  "pk": 5,
+  "fields": {
+    "department_name": "Electronics and Communication Engineering",
+    "department_code": "ECE",
+    "description": "Department of Electronics and Communication Engineering.",
+    "hod_name": "Dr. Anita Sharma",
+    "email": "anita.sharma@college.edu",
+    "contact_number": "9811223344",
+    "established_date": "2006-07-15",
+    "is_active": true,
+    "created_at": "2026-12-02T12:54:13.598Z",
+    "updated_at": "2026-12-02T12:54:13.598Z"
+  }
+},
+{
+  "model": "departments.department",
+  "pk": 6,
+  "fields": {
+    "department_name": "Mechanical Engineering",
+    "department_code": "ME",
+    "description": "Department of Mechanical Engineering.",
+    "hod_name": "Dr. Rajesh Verma",
+    "email": "rajesh.verma@college.edu",
+    "contact_number": "9822334455",
+    "established_date": "2002-08-01",
+    "is_active": true,
+    "created_at": "2026-12-02T12:54:13.627Z",
+    "updated_at": "2026-12-02T12:54:13.627Z"
+  }
+},
+{
+  "model": "departments.department",
+  "pk": 7,
+  "fields": {
+    "department_name": "Business Administration",
+    "department_code": "BBA",
+    "description": "Department of Business Administration.",
+    "hod_name": "Dr. Meera Kapoor",
+    "email": "meera.kapoor@college.edu",
+    "contact_number": "9833445566",
+    "established_date": "2010-06-10",
+    "is_active": true,
+    "created_at": "2026-12-02T12:54:13.648Z",
+    "updated_at": "2026-12-02T12:54:13.648Z"
+  }
+},
+{
+  "model": "students.student",
+  "pk": 2,
+  "fields": {
+    "roll_number": "1",
+    "first_name": "Kabir",
+    "last_name": "Sharma",
+    "email": "kabir.sharma@gmail.com",
+    "phone_number": "8447959131",
+    "date_of_birth": "2004-04-21",
+    "gender": "Male",
+    "address": "India",
+    "admission_date": "2022-06-10",
+    "course_name": "B.Tech",
+    "percentage": "94.80",
+    "student_status": "Graduated",
+    "department": 4,
+    "created_at": "2026-12-02T12:51:01.568Z",
+    "updated_at": "2026-12-02T12:51:01.568Z"
+  }
+},
+{
+  "model": "students.student",
+  "pk": 3,
+  "fields": {
+    "roll_number": "CSE2023001",
+    "first_name": "Aarav",
+    "last_name": "Mehta",
+    "email": "aarav.mehta@gmail.com",
+    "phone_number": "9876500001",
+    "date_of_birth": "2004-03-12",
+    "gender": "Male",
+    "address": "Sector 15, Noida",
+    "admission_date": "2023-07-15",
+    "course_name": "B.Tech Computer Science",
+    "percentage": "88.50",
+    "student_status": "Active",
+    "department": 4,
+    "created_at": "2026-12-02T12:54:13.665Z",
+    "updated_at": "2026-12-02T12:54:13.665Z"
+  }
+},
+{
+  "model": "students.student",
+  "pk": 4,
+  "fields": {
+    "roll_number": "CSE2023002",
+    "first_name": "Ishita",
+    "last_name": "Gupta",
+    "email": "ishita.gupta@gmail.com",
+    "phone_number": "9876500002",
+    "date_of_birth": "2004-07-25",
+    "gender": "Female",
+    "address": "Rohini, Delhi",
+    "admission_date": "2023-07-15",
+    "course_name": "B.Tech Computer Science",
+    "percentage": "92.10",
+    "student_status": "Active",
+    "department": 4,
+    "created_at": "2026-12-02T12:54:13.682Z",
+    "updated_at": "2026-12-02T12:54:13.682Z"
+  }
+},
+{
+  "model": "students.student",
+  "pk": 5,
+  "fields": {
+    "roll_number": "CSE2021003",
+    "first_name": "Rohan",
+    "last_name": "Singh",
+    "email": "rohan.singh@gmail.com",
+    "phone_number": "9876500003",
+    "date_of_birth": "2002-11-05",
+    "gender": "Male",
+    "address": "Indirapuram, Ghaziabad",
+    "admission_date": "2023-07-15",
+    "course_name": "B.Tech Computer Science",
+    "percentage": "76.40",
+    "student_status": "Graduated",
+    "department": 4,
+    "created_at": "2026-12-02T12:54:13.699Z",
+    "updated_at": "2026-12-02T12:54:13.699Z"
+  }
+},
+{
+  "model": "students.student",
+  "pk": 6,
+  "fields": {
+    "roll_number": "ECE2023001",
+    "first_name": "Priya",
+    "last_name": "Nair",
+    "email": "priya.nair@gmail.com",
+    "phone_number": "9876500004",
+    "date_of_birth": "2004-01-18",
+    "gender": "Female",
+    "address": "Dwarka, Delhi",
+    "admission_date": "2023-07-15",
+    "course_name": "B.Tech Electronics",
+    "percentage": "81.25",
+    "student_status": "Active",
+    "department": 5,
+    "created_at": "2026-12-02T12:54:13.715Z",
+    "updated_at": "2026-12-02T12:54:13.715Z"
+  }
+},
+{
+  "model": "students.student",
+  "pk": 7,
+  "fields": {
+    "roll_number": "ECE2022002",
+    "first_name": "Vikram",
+    "last_name": "Joshi",
+    "email": "vikram.joshi@gmail.com",
+    "phone_number": "9876500005",
+    "date_of_birth": "2003-09-09",
+    "gender": "Male",
+    "address": "Vasant Kunj, Delhi",
+    "admission_date": "2023-07-15",
+    "course_name": "B.Tech Electronics",
+    "percentage": "69.80",
+    "student_status": "Inactive",
+    "department": 5,
+    "created_at": "2026-12-02T12:54:13.730Z",
+    "updated_at": "2026-12-02T12:54:13.730Z"
+  }
+},
+{
+  "model": "students.student",
+  "pk": 8,
+  "fields": {
+    "roll_number": "ME2023001",
+    "first_name": "Sneha",
+    "last_name": "Reddy",
+    "email": "sneha.reddy@gmail.com",
+    "phone_number": "9876500006",
+    "date_of_birth": "2004-05-30",
+    "gender": "Female",
+    "address": "Gurgaon, Haryana",
+    "admission_date": "2023-07-15",
+    "course_name": "B.Tech Mechanical",
+    "percentage": "85.00",
+    "student_status": "Active",
+    "department": 6,
+    "created_at": "2026-12-02T12:54:13.745Z",
+    "updated_at": "2026-12-02T12:54:13.745Z"
+  }
+},
+{
+  "model": "students.student",
+  "pk": 9,
+  "fields": {
+    "roll_number": "ME2022002",
+    "first_name": "Arjun",
+    "last_name": "Yadav",
+    "email": "arjun.yadav@gmail.com",
+    "phone_number": "9876500007",
+    "date_of_birth": "2003-12-14",
+    "gender": "Male",
+    "address": "Faridabad, Haryana",
+    "admission_date": "2023-07-15",
+    "course_name": "B.Tech Mechanical",
+    "percentage": "72.60",
+    "student_status": "Active",
+    "department": 6,
+    "created_at": "2026-12-02T12:54:13.760Z",
+    "updated_at": "2026-12-02T12:54:13.760Z"
+  }
+},
+{
+  "model": "students.student",
+  "pk": 10,
+  "fields": {
+    "roll_number": "BBA2023001",
+    "first_name": "Kavya",
+    "last_name": "Malhotra",
+    "email": "kavya.malhotra@gmail.com",
+    "phone_number": "9876500008",
+    "date_of_birth": "2004-02-22",
+    "gender": "Female",
+    "address": "Saket, Delhi",
+    "admission_date": "2023-07-15",
+    "course_name": "BBA",
+    "percentage": "90.35",
+    "student_status": "Active",
+    "department": 7,
+    "created_at": "2026-12-02T12:54:13.778Z",
+    "updated_at": "2026-12-02T12:54:13.778Z"
+  }
+},
+{
+  "model": "students.student",
+  "pk": 11,
+  "fields": {
+    "roll_number": "BBA2021002",
+    "first_name": "Rahul",
+    "last_name": "Chopra",
+    "email": "rahul.chopra@gmail.com",
+    "phone_number": "9876500009",
+    "date_of_birth": "2002-06-17",
+    "gender": "Male",
+    "address": "Pitampura, Delhi",
+    "admission_date": "2023-07-15",
+    "course_name": "BBA",
+    "percentage": "78.90",
+    "student_status": "Graduated",
+    "department": 7,
+    "created_at": "2026-12-02T12:54:13.793Z",
+    "updated_at": "2026-12-02T12:54:13.793Z"
+  }
+},
+{
+  "model": "students.student",
+  "pk": 12,
+  "fields": {
+    "roll_number": "BBA2023003",
+    "first_name": "Alex",
+    "last_name": "Thomas",
+    "email": "alex.thomas@gmail.com",
+    "phone_number": "9876500010",
+    "date_of_birth": "2004-10-03",
+    "gender": "Other",
+    "address": "Greater Noida, UP",
+    "admission_date": "2023-07-15",
+    "course_name": "BBA",
+    "percentage": "83.45",
+    "student_status": "Active",
+    "department": 7,
+    "created_at": "2026-12-02T12:54:13.812Z",
+    "updated_at": "2026-12-02T12:54:13.812Z"
+  }
+}
+]

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block actions %}
+  <a class="btn btn-secondary" href="{% url 'department_add' %}">+ Add Department</a>
+  <a class="btn btn-primary" href="{% url 'student_add' %}">+ Register Student</a>
+{% endblock %}
+
+{% block content %}
+<div id="page-status"></div>
+
+<section aria-label="Summary statistics" class="stat-grid">
+  <article class="stat-card"><span class="stat-label">Total Departments</span><span class="stat-value" id="stat-departments">-</span></article>
+  <article class="stat-card"><span class="stat-label">Total Students</span><span class="stat-value" id="stat-students">-</span></article>
+  <article class="stat-card stat-teal"><span class="stat-label">Active Students</span><span class="stat-value" id="stat-active">-</span></article>
+  <article class="stat-card stat-grey"><span class="stat-label">Inactive Students</span><span class="stat-value" id="stat-inactive">-</span></article>
+  <article class="stat-card stat-blue"><span class="stat-label">Graduated Students</span><span class="stat-value" id="stat-graduated">-</span></article>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <h2>Department-wise Student Count</h2>
+    <div class="card-actions">
+      <a class="btn btn-small btn-secondary" href="{% url 'department_list' %}">Manage Departments</a>
+      <a class="btn btn-small btn-secondary" href="{% url 'student_list' %}">Manage Students</a>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th scope="col">Department</th><th scope="col">Code</th><th scope="col">Status</th><th scope="col" class="num">Students</th></tr>
+      </thead>
+      <tbody id="department-counts"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/dashboard.js' %}"></script>{% endblock %}

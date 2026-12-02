@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Department Details{% endblock %}
+{% block body_data %}data-department-id="{{ department_id }}"{% endblock %}
+{% block heading %}Department Details{% endblock %}
+{% block actions %}
+  <a class="btn btn-secondary" href="{% url 'department_list' %}">Back to list</a>
+  <a class="btn btn-primary" href="{% url 'department_edit' department_id %}">Edit</a>
+{% endblock %}
+
+{% block content %}
+<div id="page-status"></div>
+<section class="card" id="department-card" hidden>
+  <div class="card-header"><h2 id="department-title"></h2><span id="department-status"></span></div>
+  <dl class="detail-grid" id="department-details"></dl>
+</section>
+
+<section class="card" id="students-card" hidden>
+  <div class="card-header"><h2>Students in this department</h2></div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th scope="col">Roll no.</th><th scope="col">Name</th><th scope="col">Course</th><th scope="col" class="num">Percentage</th><th scope="col">Status</th></tr>
+      </thead>
+      <tbody id="department-students"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/department-detail.js' %}"></script>{% endblock %}

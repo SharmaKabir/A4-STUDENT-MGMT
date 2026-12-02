@@ -1,0 +1,45 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Student Management{% endblock %} | Student &amp; Department Management</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body data-api-base="{{ API_BASE_URL }}" {% block body_data %}{% endblock %}>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">SM</span>
+        <span class="brand-text">EduAdmin<small>Student &amp; Department Management</small></span>
+      </div>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="{% url 'dashboard' %}" class="nav-link {% if active_page == 'dashboard' %}active{% endif %}" {% if active_page == 'dashboard' %}aria-current="page"{% endif %}>Dashboard</a></li>
+          <li><a href="{% url 'department_list' %}" class="nav-link {% if active_page == 'departments' %}active{% endif %}" {% if active_page == 'departments' %}aria-current="page"{% endif %}>Departments</a></li>
+          <li><a href="{% url 'student_list' %}" class="nav-link {% if active_page == 'students' %}active{% endif %}" {% if active_page == 'students' %}aria-current="page"{% endif %}>Students</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="content-area">
+      <header class="topbar">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="sidebar" aria-expanded="false">&#9776; Menu</button>
+        <h1 class="page-title">{% block heading %}{% endblock %}</h1>
+        <div class="topbar-actions">{% block actions %}{% endblock %}</div>
+      </header>
+
+      <main id="main-content" class="main">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+  <script src="{% static 'js/app.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

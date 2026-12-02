@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% if department_id %}Edit Department{% else %}Add Department{% endif %}{% endblock %}
+{% block body_data %}data-department-id="{{ department_id|default_if_none:'' }}"{% endblock %}
+{% block heading %}{% if department_id %}Edit Department{% else %}Add Department{% endif %}{% endblock %}
+
+{% block content %}
+<div id="page-status"></div>
+<form id="department-form" class="card form-card" novalidate>
+  <div id="form-error" class="alert alert-error" hidden></div>
+
+  <fieldset class="form-grid">
+    <legend>Department details</legend>
+
+    <div class="field">
+      <label for="department_name">Department name <span class="required" aria-hidden="true">*</span></label>
+      <input type="text" id="department_name" name="department_name" maxlength="100" required>
+      <p class="field-error" data-error-for="department_name"></p>
+    </div>
+
+    <div class="field">
+      <label for="department_code">Department code <span class="required" aria-hidden="true">*</span></label>
+      <input type="text" id="department_code" name="department_code" maxlength="10" required>
+      <p class="field-hint">Saved in upper case, e.g. CSE.</p>
+      <p class="field-error" data-error-for="department_code"></p>
+    </div>
+
+    <div class="field">
+      <label for="hod_name">HOD name <span class="required" aria-hidden="true">*</span></label>
+      <input type="text" id="hod_name" name="hod_name" maxlength="100" required>
+      <p class="field-error" data-error-for="hod_name"></p>
+    </div>
+
+    <div class="field">
+      <label for="email">Email <span class="required" aria-hidden="true">*</span></label>
+      <input type="email" id="email" name="email" required>
+      <p class="field-error" data-error-for="email"></p>
+    </div>
+
+    <div class="field">
+      <label for="contact_number">Contact number <span class="required" aria-hidden="true">*</span></label>
+      <input type="text" id="contact_number" name="contact_number" maxlength="10" inputmode="numeric" required>
+      <p class="field-hint">Exactly 10 digits.</p>
+      <p class="field-error" data-error-for="contact_number"></p>
+    </div>
+
+    <div class="field">
+      <label for="established_date">Established date <span class="required" aria-hidden="true">*</span></label>
+      <input type="date" id="established_date" name="established_date" required>
+      <p class="field-error" data-error-for="established_date"></p>
+    </div>
+
+    <div class="field field-wide">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="3"></textarea>
+      <p class="field-error" data-error-for="description"></p>
+    </div>
+
+    <div class="field field-wide checkbox-field">
+      <label for="is_active"><input type="checkbox" id="is_active" name="is_active" checked> Department is active</label>
+      <p class="field-hint">Only active departments can receive new students or transfers.</p>
+      <p class="field-error" data-error-for="is_active"></p>
+    </div>
+  </fieldset>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary" id="save-button">Save</button>
+    <a class="btn btn-secondary" href="{% url 'department_list' %}">Cancel</a>
+  </div>
+</form>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/department-form.js' %}"></script>{% endblock %}

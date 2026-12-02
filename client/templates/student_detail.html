@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Student Profile{% endblock %}
+{% block body_data %}data-student-id="{{ student_id }}"{% endblock %}
+{% block heading %}Student Profile{% endblock %}
+{% block actions %}
+  <a class="btn btn-secondary" href="{% url 'student_list' %}">Back to list</a>
+  <a class="btn btn-primary" href="{% url 'student_edit' student_id %}">Edit / Transfer</a>
+{% endblock %}
+
+{% block content %}
+<div id="page-status"></div>
+<section class="card" id="student-card" hidden>
+  <div class="card-header"><h2 id="student-title"></h2><span id="student-status"></span></div>
+  <div id="inactive-warning" class="alert alert-warning" hidden></div>
+  <dl class="detail-grid" id="student-details"></dl>
+</section>
+
+<section class="card" id="actions-card" hidden>
+  <div class="card-header"><h2>Quick actions</h2></div>
+  <div class="quick-actions">
+    <form id="transfer-form" class="inline-form">
+      <div class="field">
+        <label for="transfer-department">Transfer to department</label>
+        <select id="transfer-department"></select>
+      </div>
+      <button type="submit" class="btn btn-primary">Transfer</button>
+    </form>
+    <form id="status-form" class="inline-form">
+      <div class="field">
+        <label for="status-select">Update status</label>
+        <select id="status-select">
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+          <option value="Graduated">Graduated</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Update status</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/student-detail.js' %}"></script>{% endblock %}

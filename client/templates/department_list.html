@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Departments{% endblock %}
+{% block heading %}Departments{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="{% url 'department_add' %}">+ Add Department</a>{% endblock %}
+
+{% block content %}
+<section class="card">
+  <form class="filter-bar" id="filter-form" role="search">
+    <div class="field">
+      <label for="search">Search by name or code</label>
+      <input type="search" id="search" placeholder="e.g. Computer or CS">
+    </div>
+    <div class="field">
+      <label for="is-active">Status</label>
+      <select id="is-active">
+        <option value="">All</option>
+        <option value="true">Active</option>
+        <option value="false">Inactive</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Search</button>
+    <button type="button" class="btn btn-secondary" id="reset-filters">Reset</button>
+  </form>
+
+  <div id="page-status"></div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Name</th><th scope="col">Code</th><th scope="col">HOD</th>
+          <th scope="col">Email</th><th scope="col">Contact</th>
+          <th scope="col" class="num">Students</th><th scope="col">Status</th><th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="department-rows"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/department-list.js' %}"></script>{% endblock %}
